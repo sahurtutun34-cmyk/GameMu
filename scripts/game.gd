@@ -81,6 +81,8 @@ func backdrop():
 	level = Node3D.new()
 	add_child(level)
 	Levels.build(self, 0)
+	for e in get_tree().get_nodes_in_group("enemies"):
+		Models.animate(e.model, "idle", 0.0)
 	menu_cam = Camera3D.new()
 	menu_cam.fov = 65.0
 	level.add_child(menu_cam)

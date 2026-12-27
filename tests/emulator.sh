@@ -9,7 +9,7 @@ adb logcat -c
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1
 sleep 40
 alive 1_menu
-adb shell input tap 365 435
+adb shell input tap 365 490
 sleep 5
 alive 2_after_5s
 sleep 10

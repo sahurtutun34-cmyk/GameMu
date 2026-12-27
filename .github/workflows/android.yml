@@ -7,6 +7,9 @@ on:
 env:
   GODOT: "4.8"
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -76,6 +79,18 @@ jobs:
         with:
           name: shots
           path: shots/*.png
+
+      - name: Publish screenshots
+        continue-on-error: true
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          cp shots.log shots/
+          cd shots
+          git init -q -b screenshots
+          git add .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Screenshots from CI"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" screenshots
 
       - name: Export APK
         env:

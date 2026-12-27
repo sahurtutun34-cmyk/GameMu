@@ -110,8 +110,11 @@ jobs:
         run: |
           cp export_presets.cfg /tmp/presets.bak
           sed -i 's|arm64-v8a=true|arm64-v8a=false|; s|x86_64=false|x86_64=true|' export_presets.cfg
+          cp project.godot /tmp/project.bak
+          printf '\n[rendering]\nlimits/opengl/max_lights_per_object=2\nlimits/opengl/max_renderable_lights=8\n' >> project.godot
           /tmp/godot/godot --headless --export-debug Android build/test-x86.apk
           cp /tmp/presets.bak export_presets.cfg
+          cp /tmp/project.bak project.godot
 
       - uses: actions/upload-artifact@v4
         with:
@@ -148,7 +151,7 @@ jobs:
           api-level: 34
           arch: x86_64
           ram-size: 4096M
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader_indirect -no-boot-anim
           script: bash tests/emulator.sh
       - name: Publish emulator results
         if: always()

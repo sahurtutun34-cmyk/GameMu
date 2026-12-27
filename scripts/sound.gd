@@ -36,6 +36,9 @@ static func stream(kind):
 			"drone": v = sin(TAU * 55.0 * t) * 0.18 + sin(TAU * 55.5 * t) * 0.18 + low * 0.25
 			"boom": v = (low * 4.0 + noise * 0.2) * pow(k, 2)
 		data.encode_s16(i * 2, int(clamp(v, -1.0, 1.0) * 30000.0))
+	if kind == "drone":
+		# Запас после конца петли: без него Android читал за пределами записи и вылетал.
+		data.append_array(data.slice(0, 2048))
 	var s = AudioStreamWAV.new()
 	s.format = AudioStreamWAV.FORMAT_16_BITS
 	s.mix_rate = RATE

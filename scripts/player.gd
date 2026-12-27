@@ -192,7 +192,7 @@ func _physics_process(delta):
 	shape.position.y = shape.shape.height / 2.0
 	cam.fov = lerp(cam.fov, 50.0 if aiming else 75.0, delta * 10.0)
 	recoil = lerp(recoil, 0.0, delta * 9.0)
-	var target = Vector3(0, -0.13, -0.45) if aiming else Vector3(0.24, -0.22, -0.55)
+	var target = Vector3(0, -0.13, -0.45) if aiming else Vector3(0.14, -0.17, -0.52)
 	if reloading > 0.0:
 		target.y -= 0.25
 	gun_root.position = gun_root.position.lerp(target + Vector3(0, 0, recoil * 2.0), delta * 14.0)

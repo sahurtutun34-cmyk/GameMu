@@ -1,0 +1,140 @@
+12-27 18:56:12.735 D/CarrierSvcBindHelper( 1002): onPackageAdded: com.personal.echoyar
+12-27 18:56:12.744 D/ImsResolver( 1002): maybeAddedImsService, packageName: com.personal.echoyar
+12-27 18:56:12.745 D/CarrierSvcBindHelper( 1002): onPackageModified: com.personal.echoyar
+12-27 18:56:12.749 D/ImsResolver( 1002): maybeAddedImsService, packageName: com.personal.echoyar
+12-27 18:56:12.752 D/AndroidRuntime( 2173): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-27 18:56:12.757 I/AndroidRuntime( 2173): Using default boot image
+12-27 18:56:12.757 I/AndroidRuntime( 2173): Leaving lock profiling enabled
+12-27 18:56:12.812 D/nativeloader( 2173): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-27 18:56:12.850 W/libc    ( 2173): Access denied finding property "ro.product.name_for_attestation"
+12-27 18:56:12.850 W/libc    ( 2173): Access denied finding property "ro.product.brand_for_attestation"
+12-27 18:56:12.853 W/libc    ( 2173): Access denied finding property "ro.product.model_for_attestation"
+12-27 18:56:12.872 D/AndroidRuntime( 2173): Calling main entry com.android.commands.monkey.Monkey
+12-27 18:56:12.872 W/Monkey  ( 2173): args: [-p, com.personal.echoyar, -c, android.intent.category.LAUNCHER, 1]
+12-27 18:56:12.872 W/Monkey  ( 2173):  arg: "com.personal.echoyar"
+12-27 18:56:12.872 W/Monkey  ( 2173): data="com.personal.echoyar"
+12-27 18:56:12.901 I/ActivityTaskManager(  501): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.personal.echoyar/com.godot.game.GodotAppLauncher} with LAUNCH_SINGLE_INSTANCE_PER_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-27 18:56:12.924 V/WindowManagerShell(  797): Transition requested: android.os.BinderProxy@b6a8448 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.personal.echoyar/com.godot.game.GodotAppLauncher } baseActivity=ComponentInfo{com.personal.echoyar/com.godot.game.GodotApp} topActivity=ComponentInfo{com.personal.echoyar/com.godot.game.GodotApp} origActivity=ComponentInfo{com.personal.echoyar/com.godot.game.GodotAppLauncher} realActivity=ComponentInfo{com.personal.echoyar/com.godot.game.GodotApp} numActivities=1 lastActiveTime=23691 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@85872e1} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{bafa806 com.godot.game.GodotAppLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 18:56:12.940 I/AndroidRuntime( 2173): VM exiting with result code 0.
+12-27 18:56:12.946 D/CoreBackPreview(  501): Window{d4a022e u0 Splash Screen com.personal.echoyar}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f442906, mPriority=0, mIsAnimationCallback=false}
+12-27 18:56:12.974 I/ActivityManager(  501): Start proc 2228:com.personal.echoyar/u0a141 for next-top-activity {com.personal.echoyar/com.godot.game.GodotAppLauncher}
+12-27 18:56:12.985 I/ersonal.echoyar( 2228): Late-enabling -Xcheck:jni
+12-27 18:56:12.989 V/WindowManager(  501): Sent Transition #6 createdAt=12-27 18:56:12.892 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.personal.echoyar/com.godot.game.GodotAppLauncher } baseActivity=ComponentInfo{com.personal.echoyar/com.godot.game.GodotApp} topActivity=ComponentInfo{com.personal.echoyar/com.godot.game.GodotApp} origActivity=ComponentInfo{com.personal.echoyar/com.godot.game.GodotAppLauncher} realActivity=ComponentInfo{com.personal.echoyar/com.godot.game.GodotApp} numActivities=1 lastActiveTime=23691 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{244c6d5 Task{e3cd585 #8 type=standard A=10141:com.personal.echoyar}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{99bbeea com.godot.game.GodotAppLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-27 18:56:12.989 V/WindowManager(  501):     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{244c6d5 Task{e3cd585 #8 type=standard A=10141:com.personal.echoyar}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xe141cbf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 endFixedRotation=1},{WCT{RemoteToken{e77c5db Task{591d4ee #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xa79c1a sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-27 18:56:13.004 I/ersonal.echoyar( 2228): Using CollectorTypeCC GC.
+12-27 18:56:13.004 W/ersonal.echoyar( 2228): Unexpected CPU variant for x86: x86_64.
+12-27 18:56:13.004 W/ersonal.echoyar( 2228): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-27 18:56:13.050 W/ziparchive( 2228): Unable to open '/data/app/~~1-udKqVSTBdgV_QN-WxfFA==/com.personal.echoyar-y2rej5ZhZn8yVGxuNgX8mw==/base.dm': No such file or directory
+12-27 18:56:13.050 W/ziparchive( 2228): Unable to open '/data/app/~~1-udKqVSTBdgV_QN-WxfFA==/com.personal.echoyar-y2rej5ZhZn8yVGxuNgX8mw==/base.dm': No such file or directory
+12-27 18:56:13.140 V/WindowManager(  501):     info={id=7 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{244c6d5 Task{e3cd585 #8 type=standard A=10141:com.personal.echoyar}}} m=CHANGE f=NONE p=WCT{RemoteToken{5b48d5a DefaultTaskDisplayArea@126595735}} leash=Surface(name=Task=8)/@0xe141cbf sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 640, 320) d=0 r=0->1:-1},{WCT{RemoteToken{5b48d5a DefaultTaskDisplayArea@126595735}} m=CHANGE f=NONE p=WCT{RemoteToken{e8dcb8b Display{#0 state=ON size=640x320 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x5ae1ac5 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 640, 320) d=0 r=0->1:-1},{WCT{RemoteToken{e8dcb8b Display{#0 state=ON size=640x320 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xbf3eddb sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 640, 320) d=0 r=0->1:3}]}
+12-27 18:56:13.150 D/nativeloader( 2228): Configuring clns-6 for other apk /data/app/~~1-udKqVSTBdgV_QN-WxfFA==/com.personal.echoyar-y2rej5ZhZn8yVGxuNgX8mw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~1-udKqVSTBdgV_QN-WxfFA==/com.personal.echoyar-y2rej5ZhZn8yVGxuNgX8mw==/lib/x86_64:/data/app/~~1-udKqVSTBdgV_QN-WxfFA==/com.personal.echoyar-y2rej5ZhZn8yVGxuNgX8mw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.personal.echoyar
+12-27 18:56:13.155 V/GraphicsEnvironment( 2228): ANGLE GameManagerService for com.personal.echoyar: false
+12-27 18:56:13.155 V/GraphicsEnvironment( 2228): com.personal.echoyar is not listed in per-application setting
+12-27 18:56:13.289 D/GodotActivity( 2228): Project command line parameters: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-27 18:56:13.290 D/GodotActivity( 2228): Launch intent Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.personal.echoyar/com.godot.game.GodotAppLauncher } with parameters []
+12-27 18:56:13.302 V/GodotActivity( 2228): Creating new Godot fragment instance.
+12-27 18:56:13.329 V/Godot   ( 2228): Initializing Godot plugin registry
+12-27 18:56:13.340 I/GodotPluginRegistry( 2228): Registering runtime plugin AndroidRuntime
+12-27 18:56:13.342 V/Godot   ( 2228): InitEngine with params: [--xr_mode_regular, --xr-mode, off, --fullscreen, --background_color, #000000]
+12-27 18:56:13.354 V/Godot   ( 2228): Godot native layer initialization completed: true
+12-27 18:56:13.354 V/Godot   ( 2228): Setting up native layer with params: [--xr-mode, off, --fullscreen]
+12-27 18:56:13.376 V/Godot   ( 2228): Godot native layer setup completed
+12-27 18:56:13.377 V/Godot   ( 2228): OnInitRenderView: GodotFragment{a1a297e} (dd00f2f5-8d06-46c1-b3b0-db6515e0523a id=0x7f07002c)
+12-27 18:56:13.407 D/Godot   ( 2228): Render view should be transparent: false
+12-27 18:56:13.410 D/Godot   ( 2228): renderingDevice: opengl3 (ProjectSettings)
+12-27 18:56:13.410 D/Godot   ( 2228): 			renderer: gl_compatibility (ProjectSettings)
+12-27 18:56:13.432 V/Godot   ( 2228): OnStart: GodotFragment{a1a297e} (dd00f2f5-8d06-46c1-b3b0-db6515e0523a id=0x7f07002c)
+12-27 18:56:13.435 V/Godot   ( 2228): OnResume: GodotFragment{a1a297e} (dd00f2f5-8d06-46c1-b3b0-db6515e0523a id=0x7f07002c)
+12-27 18:56:13.447 D/CoreBackPreview(  501): Window{6e26e1f u0 com.personal.echoyar/com.godot.game.GodotAppLauncher}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a97e735, mPriority=0, mIsAnimationCallback=false}
+12-27 18:56:13.523 I/godot   ( 2228): Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+12-27 18:56:13.548 W/ziparchive(  501): Unable to open '/data/app/~~1-udKqVSTBdgV_QN-WxfFA==/com.personal.echoyar-y2rej5ZhZn8yVGxuNgX8mw==/base.dm': No such file or directory
+12-27 18:56:13.549 I/ActivityTaskManager(  501): Displayed com.personal.echoyar/com.godot.game.GodotAppLauncher for user 0: +656ms
+12-27 18:56:13.568 D/CoreBackPreview(  501): Window{d4a022e u0 Splash Screen com.personal.echoyar EXITING}: Setting back callback null
+12-27 18:56:13.568 I/ImeTracker(  501): com.personal.echoyar:35718b02: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-27 18:56:13.568 I/ImeTracker(  501): com.personal.echoyar:35718b02: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-27 18:56:13.570 W/InputManager-JNI(  501): Input channel object 'd4a022e Splash Screen com.personal.echoyar (client)' was disposed without first being removed with the input manager!
+12-27 18:56:14.061 I/godot   ( 2228): OpenGL API OpenGL ES 3.1 (OpenGL ES 3.1.0 (ANGLE 2.1.17841 git hash: 5fa2e61da947)) - Compatibility - Using Device: Google (Google Inc. (Google)) - Android Emulator OpenGL ES Translator (ANGLE (Google, Vulkan 1.2.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0))
+12-27 18:56:14.063 D/ersonal.echoyar( 2228): PlayerBase::PlayerBase()
+12-27 18:56:14.063 D/ersonal.echoyar( 2228): TrackPlayerBase::TrackPlayerBase()
+12-27 18:56:14.069 I/godot   ( 2228): 
+12-27 18:56:14.847 V/Godot   ( 2228): OnGodotSetupCompleted
+12-27 18:56:14.942 I/godot   ( 2228): TRAIL меню
+12-27 18:56:15.095 V/Godot   ( 2228): OnGodotMainLoopStarted
+12-27 18:56:15.097 I/ActivityTaskManager(  501): Fully drawn com.personal.echoyar/com.godot.game.GodotAppLauncher: +2s208ms
+12-27 18:56:15.098 W/ziparchive(  501): Unable to open '/data/app/~~1-udKqVSTBdgV_QN-WxfFA==/com.personal.echoyar-y2rej5ZhZn8yVGxuNgX8mw==/base.dm': No such file or directory
+12-27 18:56:16.142 E/godot   ( 2228): WARNING: Failed to load cached shader, recompiling.
+12-27 18:56:16.142 E/godot   ( 2228):    at: _load_from_cache (drivers/gles3/shader_gles3.cpp:628)
+12-27 18:56:16.478 I/AppsFilter(  501): interaction: PackageSetting{8a21bba com.personal.echoyar/10141} -> PackageSetting{d54aa6b com.android.camera2/10105} BLOCKED
+12-27 18:56:16.478 I/AppsFilter(  501): interaction: PackageSetting{8a21bba com.personal.echoyar/10141} -> PackageSetting{2bb59c8 com.android.calendar/10102} BLOCKED
+12-27 18:56:16.478 I/AppsFilter(  501): interaction: PackageSetting{8a21bba com.personal.echoyar/10141} -> PackageSetting{7d05a61 com.android.rkpdapp/10119} BLOCKED
+12-27 18:56:16.478 I/AppsFilter(  501): interaction: PackageSetting{8a21bba com.personal.echoyar/10141} -> PackageSetting{7463986 com.android.inputmethod.latin/10109} BLOCKED
+12-27 18:56:16.478 I/AppsFilter(  501): interaction: PackageSetting{8a21bba com.personal.echoyar/10141} -> PackageSetting{2118247 com.android.cellbroadcastreceiver.module/10134} BLOCKED
+12-27 18:56:53.678 I/godot   ( 2228): TRAIL глава 0: строю уровень
+12-27 18:56:53.734 I/godot   ( 2228): TRAIL глава 0: игрок создан
+12-27 18:56:53.758 I/godot   ( 2228): TRAIL fps 12, память 68 МБ, позиция 0 0 2
+12-27 18:56:53.758 I/godot   ( 2228): TRAIL звук static
+12-27 18:56:54.841 I/godot   ( 2228): TRAIL реплика: Илюша... я в больнице. Пожалуй
+12-27 18:56:56.381 I/godot   ( 2228): TRAIL fps 2, память 69 МБ, позиция 0 0 2
+12-27 18:56:57.650 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 2
+12-27 18:56:58.763 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 2
+12-27 18:56:59.926 I/godot   ( 2228): TRAIL fps 8, память 69 МБ, позиция 0 0 2
+12-27 18:57:01.161 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 2
+12-27 18:57:01.161 I/godot   ( 2228): TRAIL реплика: Полгода тишины, и вдруг рация.
+12-27 18:57:02.309 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 2
+12-27 18:57:03.458 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 2
+12-27 18:57:04.578 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 2
+12-27 18:57:05.641 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 2
+12-27 18:57:06.804 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 2
+12-27 18:57:08.091 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 2
+12-27 18:57:09.271 I/godot   ( 2228): TRAIL fps 8, память 69 МБ, позиция 0 0 2
+12-27 18:57:10.532 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 1
+12-27 18:57:11.772 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 0
+12-27 18:57:11.877 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:13.046 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:13.048 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 -2
+12-27 18:57:13.787 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:14.231 I/godot   ( 2228): TRAIL fps 8, память 69 МБ, позиция 0 0 -5
+12-27 18:57:14.441 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:15.032 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:15.446 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 -9
+12-27 18:57:15.629 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:16.254 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:16.590 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 -13
+12-27 18:57:16.801 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:17.329 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:17.692 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 -18
+12-27 18:57:17.802 I/godot   ( 2228): TRAIL звук step
+12-27 18:57:18.824 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 -20
+12-27 18:57:20.091 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 -20
+12-27 18:57:21.238 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 -20
+12-27 18:57:22.310 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:23.375 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 -20
+12-27 18:57:24.529 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 -20
+12-27 18:57:25.742 I/godot   ( 2228): TRAIL fps 9, память 69 МБ, позиция 0 0 -20
+12-27 18:57:26.878 I/godot   ( 2228): TRAIL fps 12, память 69 МБ, позиция 0 0 -20
+12-27 18:57:27.970 I/godot   ( 2228): TRAIL fps 12, память 69 МБ, позиция 0 0 -20
+12-27 18:57:29.091 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:30.047 I/godot   ( 2228): TRAIL звук growl
+12-27 18:57:30.238 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:31.398 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:32.463 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 -20
+12-27 18:57:32.931 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:33.513 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:34.186 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:34.626 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 -20
+12-27 18:57:35.437 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:35.699 I/godot   ( 2228): TRAIL fps 12, память 69 МБ, позиция 0 0 -20
+12-27 18:57:36.876 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:36.878 I/godot   ( 2228): TRAIL fps 12, память 69 МБ, позиция 0 0 -20
+12-27 18:57:37.996 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:38.153 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:39.074 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:39.492 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:40.176 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:40.780 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:41.255 I/godot   ( 2228): TRAIL fps 10, память 69 МБ, позиция 0 0 -20
+12-27 18:57:42.016 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:42.387 I/godot   ( 2228): TRAIL fps 12, память 69 МБ, позиция 0 0 -20
+12-27 18:57:43.263 I/godot   ( 2228): TRAIL звук hurt
+12-27 18:57:43.530 I/godot   ( 2228): TRAIL fps 11, память 69 МБ, позиция 0 0 -20
+12-27 18:57:44.629 I/godot   ( 2228): TRAIL звук hurt

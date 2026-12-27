@@ -80,8 +80,8 @@ static func external(id):
 const CH = "res://models/character/"
 # модель Kenney, нужный размер (м), по какой оси мерить, разворот
 const PROPS = {
-	"pistol": ["weapons/blaster-b", 0.3, 2, PI], "shotgun": ["weapons/blaster-d", 0.75, 2, PI],
-	"rifle": ["weapons/blaster-p", 0.7, 2, PI], "ammo": ["weapons/clip-large", 0.35, 1, 0.0],
+	"pistol": ["weapons/blaster-b", 0.25, 2, 0.0], "shotgun": ["weapons/blaster-d", 0.55, 2, 0.0],
+	"rifle": ["weapons/blaster-p", 0.52, 2, 0.0], "ammo": ["weapons/clip-large", 0.35, 1, 0.0],
 	"car": ["cars/sedan", 4.2, 2, 0.0], "van": ["cars/van", 4.4, 2, 0.0], "police": ["cars/police", 4.2, 2, 0.0],
 	"taxi": ["cars/taxi", 4.2, 2, 0.0], "ambulance": ["cars/ambulance", 5.0, 2, 0.0],
 	"tree": ["city/tree-large", 5.5, 1, 0.0], "tree_small": ["city/tree-small", 4.0, 1, 0.0],

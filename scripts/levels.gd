@@ -142,13 +142,13 @@ static func street(g):
 	return Vector3(0, 0.1, 2)
 
 static func hospital(g):
-	g.environment(Color(0.03, 0.04, 0.04), 0.035, 0.4, false)
+	g.environment(Color(0.05, 0.07, 0.07), 0.022, 1.35, false)
 	ground(g, 24, 80, Color(0.22, 0.25, 0.23))
 	var wall = Color(0.38, 0.45, 0.4)
 	for z in [-14, -34, -54]:
 		walls_with_gap(g, z, 24, wall)
 	for z in [-4, -24, -44, -62]:
-		lamp(g, Vector3(0, 3.0, z), Color(0.7, 0.85, 1.0), 1.0)
+		lamp(g, Vector3(0, 3.0, z), Color(0.7, 0.85, 1.0), 2.4)
 		for x in [-9, 9]:
 			box(g, Vector3(x, 0.4, z), Vector3(2.2, 0.8, 1.0), Color(0.6, 0.6, 0.58))
 	g.note("h_note1", Vector3(-9, 1.0, -4), "Журнал морга. Код двери: год основания института «Колос» минус пять.")
@@ -179,12 +179,12 @@ static func hospital(g):
 	return Vector3(0, 0.1, 3)
 
 static func underground(g):
-	g.environment(Color(0.03, 0.02, 0.02), 0.045, 0.35, false)
+	g.environment(Color(0.07, 0.04, 0.035), 0.028, 1.2, false)
 	ground(g, 30, 80, Color(0.17, 0.15, 0.13))
 	for z in [-10, -22, -34]:
 		for x in [-7, 7]:
 			box(g, Vector3(x, 1.7, z), Vector3(2, 3.4, 5), Color(0.25, 0.2, 0.18))
-		lamp(g, Vector3(0, 3, z), Color(1, 0.3, 0.2), 1.0)
+		lamp(g, Vector3(0, 3, z), Color(1, 0.42, 0.28), 2.4)
 	walls_with_gap(g, -44, 30, Color(0.3, 0.3, 0.33))
 	lamp(g, Vector3(0, 3.5, -58), Color(0.4, 1.0, 0.7), 2.0)
 	for x in [-10, -6, 6, 10]:

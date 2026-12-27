@@ -44,7 +44,7 @@ func _ready():
 	torch = SpotLight3D.new()
 	torch.spot_range = 24.0
 	torch.spot_angle = 32.0
-	torch.light_energy = 3.0
+	torch.light_energy = 4.5
 	cam.add_child(torch)
 	gun_root = Node3D.new()
 	cam.add_child(gun_root)
@@ -62,7 +62,20 @@ func show_weapon():
 		c.queue_free()
 	var w = game.state.weapon
 	if w != "":
-		gun_root.add_child(Models.prop(w))
+		var gun = Models.prop(w)
+		gun_root.add_child(gun)
+		darken(gun)
+
+func darken(node):
+	if node is MeshInstance3D and node.mesh:
+		for i in node.mesh.get_surface_count():
+			var source = node.get_active_material(i)
+			if source is BaseMaterial3D:
+				var copy = source.duplicate()
+				copy.albedo_color = Color(0.32, 0.34, 0.38)
+				node.set_surface_override_material(i, copy)
+	for child in node.get_children():
+		darken(child)
 
 func look(delta_px):
 	var sens = 0.0022 if aiming else 0.0045

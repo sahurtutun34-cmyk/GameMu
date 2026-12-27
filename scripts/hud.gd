@@ -56,7 +56,7 @@ func _ready():
 	pad.draw.connect(draw_pad)
 	add_child(pad)
 	msg_label = make_label(26, Control.PRESET_TOP_WIDE, 92, 150, 380)
-	sub_label = make_label(28, Control.PRESET_BOTTOM_WIDE, -128, -20, 300)
+	sub_label = make_label(28, Control.PRESET_BOTTOM_WIDE, -168, -14, 300)
 	sub_label.offset_right = -620
 	sub_label.add_theme_stylebox_override("normal", flat(Color(0, 0, 0, 0.62), Color(0.95, 0.68, 0.25, 0.35)))
 	sub_label.visible = false
@@ -351,7 +351,7 @@ func menu(title, items, columns = 1):
 func title_screen(items):
 	new_panel(0.25)
 	var side = ColorRect.new()
-	side.color = Color(0.01, 0.01, 0.02, 0.72)
+	side.color = Color(0.01, 0.01, 0.02, 0.9)
 	side.anchor_bottom = 1.0
 	side.offset_right = 620
 	panel.add_child(side)

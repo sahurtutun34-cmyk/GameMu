@@ -1,0 +1,50 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+libspeechd.so.2: cannot open shared object file: No such file or directory
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 22.1.2, 256 bits)
+
+TRAIL меню
+SHOT 01_menu
+TRAIL глава 0: строю уровень
+TRAIL глава 0: игрок создан
+TRAIL fps 16, память 72 МБ, позиция 0 0 2
+TRAIL звук static
+TRAIL реплика: Илюша... я в больнице. Пожалуй
+TRAIL fps 2, память 74 МБ, позиция 0 0 2
+TRAIL fps 15, память 74 МБ, позиция 0 0 2
+SHOT 02_start
+TRAIL fps 12, память 74 МБ, позиция 0 0 2
+TRAIL fps 16, память 74 МБ, позиция 0 0 2
+SHOT 03_pistol
+TRAIL fps 12, память 74 МБ, позиция 0 0 2
+TRAIL реплика: Полгода тишины, и вдруг рация.
+TRAIL fps 17, память 74 МБ, позиция 0 0 2
+SHOT 03_shotgun
+TRAIL fps 12, память 74 МБ, позиция 0 0 2
+SHOT 03_rifle
+TRAIL звук growl
+TRAIL fps 17, память 74 МБ, позиция -8 0 -22
+TRAIL fps 9, память 74 МБ, позиция -8 0 -22
+SHOT 04_enemy
+TRAIL глава 1: строю уровень
+TRAIL глава 1: игрок создан
+TRAIL звук static
+TRAIL fps 5, память 73 МБ, позиция 0 0 3
+TRAIL реплика: Вы не спасатель. Спасатели сюд
+TRAIL fps 10, память 73 МБ, позиция 0 0 3
+SHOT 05_chapter1
+TRAIL глава 2: строю уровень
+TRAIL глава 2: игрок создан
+TRAIL fps 6, память 73 МБ, позиция 0 0 3
+TRAIL fps 25, память 73 МБ, позиция 0 0 3
+SHOT 05_chapter2
+TRAIL глава 3: строю уровень
+TRAIL глава 3: игрок создан
+TRAIL fps 14, память 74 МБ, позиция 0 0 3
+SHOT 05_chapter3
+TRAIL реплика: Скорая. И за рулём... я.
+TRAIL звук static
+SHOT 06_ending
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)

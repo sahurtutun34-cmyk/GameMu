@@ -7,6 +7,7 @@ const Levels = preload("res://scripts/levels.gd")
 const Models = preload("res://scripts/models.gd")
 const Snd = preload("res://scripts/sound.gd")
 const Voice = preload("res://scripts/voice.gd")
+const Diag = preload("res://scripts/diag.gd")
 
 const SAVE = "user://save.json"
 const ADMIN_PASSWORD = "2741"
@@ -32,9 +33,11 @@ var sensitivity = 1.0
 var volume = 1.0
 var menu_cam
 var menu_time = 0.0
+var beat = 0.0
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	Diag.start()
 	hud = Hud.new()
 	hud.game = self
 	add_child(hud)
@@ -64,12 +67,16 @@ func main_menu():
 	if FileAccess.file_exists(SAVE):
 		items.append(["Продолжить", load_game])
 	items.append(["Настройки", settings_menu.bind(main_menu)])
+	if Diag.report() != "":
+		items.append(["Скопировать отчёт о вылете", copy_report])
 	items.append(["Выход", quit_game])
 	hud.title_screen(items)
 
 # Живой фон главного меню: ночная улица.
 func backdrop():
 	clear_level()
+	Diag.running(false)
+	Diag.add("меню")
 	state = fresh_state()
 	level = Node3D.new()
 	add_child(level)
@@ -89,7 +96,12 @@ func new_game():
 	state = fresh_state()
 	start_chapter(0)
 
+func copy_report():
+	DisplayServer.clipboard_set(Diag.report())
+	message("Отчёт скопирован. Вставьте его в чат.")
+
 func quit_game():
+	Diag.running(false)
 	get_tree().quit()
 
 func settings_menu(back):
@@ -179,8 +191,12 @@ func load_game():
 	start_chapter(state.chapter)
 
 func _notification(what):
-	if what == NOTIFICATION_APPLICATION_PAUSED and player and not busy:
-		save_game()
+	if what == NOTIFICATION_APPLICATION_PAUSED:
+		Diag.running(false)
+		if player and not busy:
+			save_game()
+	elif what == NOTIFICATION_APPLICATION_RESUMED and player:
+		Diag.running(true)
 
 # ---------- уровни ----------
 
@@ -206,6 +222,8 @@ func start_chapter(i):
 	hud.close_menu()
 	get_tree().paused = false
 	state.chapter = i
+	Diag.running(true)
+	Diag.add("глава %d: строю уровень" % i)
 	level = Node3D.new()
 	level.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(level)
@@ -217,6 +235,7 @@ func start_chapter(i):
 	player.position = spawn
 	level.add_child(player)
 	busy = false
+	Diag.add("глава %d: игрок создан" % i)
 	hud.card(TITLES[i])
 	add_rain(i)
 	save_game()
@@ -392,6 +411,7 @@ func message(text):
 	hud.message(text)
 
 func speak(text):
+	Diag.add("реплика: " + text.left(30))
 	voice_player.stop()
 	var recorded = Voice.find(text)
 	if recorded:
@@ -419,6 +439,11 @@ func _process(delta):
 		return
 	if player == null or busy:
 		return
+	beat -= delta
+	if beat <= 0.0:
+		beat = 1.0
+		var at = player.global_position
+		Diag.add("fps %d, память %d МБ, позиция %d %d %d" % [Engine.get_frames_per_second(), OS.get_static_memory_usage() / 1048576, at.x, at.y, at.z])
 	talk_time -= delta
 	if talk_time <= 0.0:
 		if talk.size() > 0:

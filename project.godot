@@ -18,6 +18,11 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
 
+[debug]
+
+file_logging/enable_file_logging=true
+file_logging/enable_file_logging.mobile=true
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

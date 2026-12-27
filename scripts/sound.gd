@@ -47,6 +47,7 @@ static func stream(kind):
 	return s
 
 static func play(parent, kind, db = 0.0):
+	load("res://scripts/diag.gd").add("звук " + kind)
 	var p = AudioStreamPlayer.new()
 	p.stream = stream(kind)
 	p.volume_db = db

@@ -9,16 +9,16 @@ adb logcat -c
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1
 sleep 40
 alive 1_menu
-adb shell input tap 365 490
+adb shell input tap 122 145
 sleep 5
 alive 2_after_5s
 sleep 10
 alive 3_after_15s
 # вперёд по улице
-adb shell input swipe 300 800 300 550 9000
+adb shell input swipe 100 250 100 180 9000
 alive 4_walked
-for i in 1 2 3 4 5; do adb shell input tap 1692 840; sleep 1; done
-adb shell input swipe 1500 500 1900 500 800
+for i in 1 2 3 4 5; do adb shell input tap 564 240; sleep 1; done
+adb shell input swipe 400 120 480 120 800
 sleep 20
 alive 5_end
 adb logcat -d -v time | grep -E "godot|Godot|FATAL|DEBUG|libc|AndroidRuntime|echoyar|lowmemory" | tail -1500 > emu/logcat.txt

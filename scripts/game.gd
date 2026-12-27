@@ -28,6 +28,10 @@ var quality = 1
 var talk = []
 var talk_time = 0.0
 var voice_player
+var sensitivity = 1.0
+var volume = 1.0
+var menu_cam
+var menu_time = 0.0
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -42,7 +46,7 @@ func _ready():
 	voice_player = AudioStreamPlayer.new()
 	voice_player.volume_db = 3.0
 	add_child(voice_player)
-	apply_quality(1)
+	load_settings()
 	main_menu()
 
 func fresh_state():
@@ -53,32 +57,94 @@ func fresh_state():
 # ---------- меню и сохранения ----------
 
 func main_menu():
-	clear_level()
 	get_tree().paused = false
-	var items = [["Новая игра", func():
-		state = fresh_state()
-		start_chapter(0)]]
+	if menu_cam == null:
+		backdrop()
+	var items = [["Новая игра", new_game]]
 	if FileAccess.file_exists(SAVE):
 		items.append(["Продолжить", load_game])
-	items.append(["Графика: " + ["низкая", "средняя", "высокая"][quality], func():
-		apply_quality((quality + 1) % 3)
-		main_menu()])
-	items.append(["Выход", func(): get_tree().quit()])
-	hud.menu("ЭХО ВЕРХНЕГО ЯРА", items)
+	items.append(["Настройки", settings_menu.bind(main_menu)])
+	items.append(["Выход", quit_game])
+	hud.title_screen(items)
+
+# Живой фон главного меню: ночная улица.
+func backdrop():
+	clear_level()
+	state = fresh_state()
+	level = Node3D.new()
+	add_child(level)
+	Levels.build(self, 0)
+	menu_cam = Camera3D.new()
+	menu_cam.fov = 65.0
+	level.add_child(menu_cam)
+	menu_cam.make_current()
+	move_menu_camera(0.0)
+
+func move_menu_camera(delta):
+	menu_time += delta
+	menu_cam.position = Vector3(sin(menu_time * 0.11) * 2.0, 2.4, -4.0 - 14.0 * (1.0 - cos(menu_time * 0.07)))
+	menu_cam.look_at(menu_cam.position + Vector3(sin(menu_time * 0.13) * 0.25, -0.02, -1.0))
+
+func new_game():
+	state = fresh_state()
+	start_chapter(0)
+
+func quit_game():
+	get_tree().quit()
+
+func settings_menu(back):
+	hud.menu("Настройки", [
+		["Графика: " + ["низкая", "средняя", "высокая"][quality], change_setting.bind("quality", back)],
+		["Чувствительность: %d%%" % int(round(sensitivity * 100)), change_setting.bind("sens", back)],
+		["Громкость: %d%%" % int(round(volume * 100)), change_setting.bind("volume", back)],
+		["Назад", back]])
+
+func change_setting(what, back):
+	match what:
+		"quality": apply_quality((quality + 1) % 3)
+		"sens": sensitivity = 0.5 if sensitivity > 1.7 else sensitivity + 0.25
+		"volume": volume = 0.0 if volume > 0.9 else volume + 0.25
+	AudioServer.set_bus_volume_db(0, linear_to_db(max(volume, 0.0001)))
+	var file = ConfigFile.new()
+	file.set_value("s", "quality", quality)
+	file.set_value("s", "sens", sensitivity)
+	file.set_value("s", "volume", volume)
+	file.save("user://settings.cfg")
+	settings_menu(back)
+
+func load_settings():
+	var file = ConfigFile.new()
+	file.load("user://settings.cfg")
+	sensitivity = file.get_value("s", "sens", 1.0)
+	volume = file.get_value("s", "volume", 1.0)
+	apply_quality(file.get_value("s", "quality", 1))
+	AudioServer.set_bus_volume_db(0, linear_to_db(max(volume, 0.0001)))
+
+func objective():
+	match state.chapter:
+		0:
+			if state.weapons.is_empty():
+				return "Цель: осмотрите аптеку и найдите оружие"
+			if not state.flags.has("fuse"):
+				return "Цель: найдите предохранитель в доме 17"
+			return "Цель: откройте ворота больницы"
+		1:
+			return "Цель: найдите код от морга" if not state.flags.has("morgue") else "Цель: спуститесь в морг"
+		2:
+			if not state.taken.has("u_gate"):
+				return "Цель: откройте шлюз тремя вентилями"
+			return "Цель: победите Санитара и идите дальше" if not state.taken.has("dead_u_boss") else "Цель: выйдите из подземелья"
+		_:
+			return "Цель: уничтожьте Хор у вышки" if not state.taken.has("dead_f_boss") else "Цель: подойдите к передатчику"
 
 func pause_menu():
 	get_tree().paused = true
-	var label = "Графика: " + ["низкая", "средняя", "высокая"][quality]
 	hud.menu("Пауза", [["Продолжить", resume], ["Сохранить", save_and_resume],
-		[label, cycle_quality], ["В главное меню", main_menu]])
+		["Настройки", settings_menu.bind(pause_menu)], ["В главное меню", main_menu]])
 
 func save_and_resume():
 	save_game()
 	resume()
-
-func cycle_quality():
-	apply_quality((quality + 1) % 3)
-	pause_menu()
 
 func resume():
 	hud.close_menu()
@@ -125,6 +191,7 @@ func clear_level():
 		voice_player.stop()
 	hud.sub_label.text = ""
 	hud.release_all()
+	menu_cam = null
 	if level:
 		level.queue_free()
 	level = null
@@ -150,8 +217,32 @@ func start_chapter(i):
 	player.position = spawn
 	level.add_child(player)
 	busy = false
-	message(TITLES[i])
+	hud.card(TITLES[i])
+	add_rain(i)
 	save_game()
+
+func add_rain(chapter):
+	if chapter == 1 or chapter == 2:
+		return
+	var rain = CPUParticles3D.new()
+	rain.amount = 220
+	rain.lifetime = 0.8
+	rain.local_coords = false
+	rain.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	rain.emission_box_extents = Vector3(10, 0.2, 10)
+	rain.position = Vector3(0, 7, 0)
+	rain.direction = Vector3.DOWN
+	rain.spread = 2.0
+	rain.initial_velocity_min = 10.0
+	rain.initial_velocity_max = 12.0
+	var drop = BoxMesh.new()
+	drop.size = Vector3(0.008, 0.28, 0.008)
+	var material = StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.albedo_color = Color(0.45, 0.52, 0.65)
+	drop.material = material
+	rain.mesh = drop
+	player.add_child(rain)
 
 func next_chapter():
 	state.chapter += 1
@@ -160,8 +251,15 @@ func next_chapter():
 
 func environment(sky, fog, light, moon):
 	var env = Environment.new()
-	env.background_mode = Environment.BG_COLOR
-	env.background_color = sky
+	env.background_mode = Environment.BG_SKY
+	var gradient = ProceduralSkyMaterial.new()
+	gradient.sky_top_color = sky.darkened(0.5)
+	gradient.sky_horizon_color = sky.lightened(0.12)
+	gradient.ground_bottom_color = sky.darkened(0.7)
+	gradient.ground_horizon_color = sky.lightened(0.12)
+	env.sky = Sky.new()
+	env.sky.sky_material = gradient
+	env.fog_sky_affect = 0.25
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.45, 0.5, 0.6)
 	env.ambient_light_energy = light
@@ -315,6 +413,8 @@ func keypad(title, done):
 	hud.keypad(title, done)
 
 func _process(delta):
+	if menu_cam and level:
+		move_menu_camera(delta)
 	if get_tree().paused:
 		return
 	if player == null or busy:
@@ -508,4 +608,4 @@ func play_ending(kind):
 	DirAccess.remove_absolute(SAVE)
 	var names = {"bad": "ПЛОХАЯ КОНЦОВКА: Ответ", "good": "ХОРОШАЯ КОНЦОВКА: Тишина", "secret": "СЕКРЕТНАЯ КОНЦОВКА: Эхо"}
 	hud.sub_label.text = ""
-	hud.menu(names[kind], [["В главное меню", main_menu]])
+	hud.menu(names[kind] + "\n\nИгру создал Владлен Карасов", [["В главное меню", main_menu]])

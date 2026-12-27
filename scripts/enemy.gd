@@ -71,6 +71,7 @@ func hit(amount, point):
 	if point.y - global_position.y > 1.45 * info.scale:
 		amount *= 2.0
 	hp -= amount
+	splash(point)
 	goal = game.player.global_position
 	state = "chase"
 	if hp <= 0.0:
@@ -79,6 +80,24 @@ func hit(amount, point):
 		collision_mask = 1
 		Snd.play(self, "growl", -6.0)
 		game.enemy_died(self)
+
+func splash(point):
+	var fx = CPUParticles3D.new()
+	fx.one_shot = true
+	fx.explosiveness = 1.0
+	fx.amount = 14
+	fx.lifetime = 0.4
+	fx.spread = 180.0
+	fx.initial_velocity_min = 1.0
+	fx.initial_velocity_max = 3.0
+	var bit = BoxMesh.new()
+	bit.size = Vector3.ONE * 0.05
+	bit.material = Models.mat(Color(0.35, 0.02, 0.02))
+	fx.mesh = bit
+	get_parent().add_child(fx)
+	fx.global_position = point
+	fx.emitting = true
+	get_tree().create_timer(1.0).timeout.connect(fx.queue_free)
 
 func _physics_process(delta):
 	if game.busy:

@@ -10,6 +10,38 @@ static func mat(color, glow = false):
 		m.emission = color
 	return m
 
+static var surfaces = {}
+
+# Процедурные текстуры: кирпич для стен, зерно и пятна для земли.
+static func surface(color, kind):
+	var key = kind + color.to_html()
+	if surfaces.has(key):
+		return surfaces[key]
+	if not surfaces.has("tex_" + kind):
+		var noise = FastNoiseLite.new()
+		noise.seed = 7
+		noise.frequency = 0.06
+		var img = Image.create(128, 128, false, Image.FORMAT_RGB8)
+		for y in 128:
+			for x in 128:
+				var v = 0.82 + noise.get_noise_2d(x, y) * 0.28 + noise.get_noise_2d(x * 6, y * 6) * 0.12
+				if kind == "wall":
+					var row = y / 16
+					if y % 16 < 2 or (x + (row % 2) * 16) % 32 < 2:
+						v *= 0.55
+				img.set_pixel(x, y, Color(v, v, v))
+		img.generate_mipmaps()
+		surfaces["tex_" + kind] = ImageTexture.create_from_image(img)
+	var material = StandardMaterial3D.new()
+	material.albedo_color = color.lightened(0.12)
+	material.albedo_texture = surfaces["tex_" + kind]
+	material.uv1_triplanar = true
+	material.uv1_world_triplanar = true
+	material.uv1_scale = Vector3.ONE * (0.45 if kind == "wall" else 0.2)
+	material.roughness = 0.95 if kind == "wall" else 0.55
+	surfaces[key] = material
+	return material
+
 static func part(parent, mesh, pos, color, glow = false):
 	var mi = MeshInstance3D.new()
 	mi.mesh = mesh

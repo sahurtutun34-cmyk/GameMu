@@ -3,7 +3,7 @@ extends RefCounted
 
 const Models = preload("res://scripts/models.gd")
 
-static func box(g, pos, size, color):
+static func box(g, pos, size, color, kind = "wall"):
 	var body = StaticBody3D.new()
 	body.position = pos
 	var shape = CollisionShape3D.new()
@@ -11,12 +11,12 @@ static func box(g, pos, size, color):
 	bs.size = size
 	shape.shape = bs
 	body.add_child(shape)
-	Models.part(body, Models.bx(size), Vector3.ZERO, color)
+	Models.part(body, Models.bx(size), Vector3.ZERO, color).material_override = Models.surface(color, kind)
 	g.level.add_child(body)
 	return body
 
 static func ground(g, w, d, color):
-	box(g, Vector3(0, -0.5, -d / 2.0 + 8.0), Vector3(w, 1, d), color)
+	box(g, Vector3(0, -0.5, -d / 2.0 + 8.0), Vector3(w, 1, d), color, "ground")
 	for x in [-w / 2.0, w / 2.0]:
 		box(g, Vector3(x, 2, -d / 2.0 + 8.0), Vector3(1, 4, d), color.darkened(0.4))
 	for z in [8.0, -d + 8.0]:
@@ -88,9 +88,25 @@ static func build(g, chapter):
 		2: return underground(g)
 		_: return forest(g)
 
+static func street_details(g):
+	Models.part(g.level, Models.bx(Vector3(9, 0.02, 96)), Vector3(0, 0.01, -42), Color.WHITE).material_override = Models.surface(Color(0.07, 0.07, 0.08), "ground")
+	for i in 24:
+		Models.part(g.level, Models.bx(Vector3(0.16, 0.02, 1.8)), Vector3(0, 0.03, 4.0 - i * 3.8), Color(0.55, 0.5, 0.32))
+	for side in [-1, 1]:
+		Models.part(g.level, Models.bx(Vector3(0.3, 0.16, 96)), Vector3(side * 4.65, 0.08, -42), Color(0.3, 0.3, 0.32))
+		for z in [-6, -30, -54, -70]:
+			Models.part(g.level, Models.cyl(0.08, 0.12, 5.2), Vector3(side * 5.2, 2.6, z), Color(0.1, 0.11, 0.12))
+			Models.part(g.level, Models.ball(0.2), Vector3(side * 5.2, 5.25, z), Color(1.0, 0.72, 0.4), true)
+	for z in [-12, -26, -42, -56]:
+		var side = -1 if z in [-12, -42] else 1
+		for i in 5:
+			var lit = (i * 7 - z) % 3 == 0
+			Models.part(g.level, Models.bx(Vector3(0.06, 1.1, 0.9)), Vector3(side * 7.95, 5.6, z - 3.2 + i * 1.6), Color(0.85, 0.62, 0.3) if lit else Color(0.04, 0.05, 0.08), lit)
+
 static func street(g):
 	g.environment(Color(0.09, 0.11, 0.14), 0.025, 0.55, true)
 	ground(g, 40, 100, Color(0.12, 0.13, 0.13))
+	street_details(g)
 	building(g, -13, -12, 10, 9, 1, Color(0.3, 0.28, 0.25), "АПТЕКА")
 	building(g, 13, -26, 10, 9, -1, Color(0.28, 0.22, 0.2), "ПОДЪЕЗД 2")
 	building(g, -13, -42, 10, 9, 1, Color(0.22, 0.27, 0.3), "ГАСТРОНОМ")

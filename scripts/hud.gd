@@ -1,11 +1,14 @@
 extends CanvasLayer
-# Сенсорное управление, подсказки, меню и цифровая клавиатура.
+# Интерфейс: сенсорное управление, полоса здоровья, меню, настройки.
+
+const AMBER = Color(0.95, 0.68, 0.25)
+const AUTHOR = "Автор: Владлен Карасов"
 
 var game
 var pad
-var info_label
 var sub_label
 var msg_label
+var card_box
 var hurt_rect
 var panel
 var move_id = -1
@@ -18,10 +21,32 @@ var corner_time = 0
 var marker = 0.0
 var msg_time = 0.0
 
+static func flat(color, border = Color(0, 0, 0, 0), radius = 14):
+	var s = StyleBoxFlat.new()
+	s.bg_color = color
+	s.border_color = border
+	s.set_border_width_all(2)
+	s.set_corner_radius_all(radius)
+	s.content_margin_left = 22
+	s.content_margin_right = 22
+	s.content_margin_top = 8
+	s.content_margin_bottom = 8
+	return s
+
+func make_theme():
+	var t = Theme.new()
+	t.set_stylebox("normal", "Button", flat(Color(0.07, 0.08, 0.1, 0.85), Color(1, 1, 1, 0.16)))
+	t.set_stylebox("hover", "Button", flat(Color(0.14, 0.12, 0.09, 0.95), AMBER))
+	t.set_stylebox("pressed", "Button", flat(Color(0.35, 0.22, 0.06, 0.95), AMBER))
+	t.set_stylebox("focus", "Button", StyleBoxEmpty.new())
+	t.set_color("font_color", "Button", Color(0.93, 0.9, 0.84))
+	t.set_font_size("font_size", "Button", 26)
+	return t
+
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hurt_rect = ColorRect.new()
-	hurt_rect.color = Color(0.6, 0, 0, 0)
+	hurt_rect.color = Color(0.55, 0, 0, 0)
 	hurt_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hurt_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(hurt_rect)
@@ -30,24 +55,39 @@ func _ready():
 	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pad.draw.connect(draw_pad)
 	add_child(pad)
-	info_label = make_label(24, Control.PRESET_TOP_WIDE, 14)
-	msg_label = make_label(28, Control.PRESET_TOP_WIDE, 90)
-	sub_label = make_label(30, Control.PRESET_BOTTOM_WIDE, -150)
+	msg_label = make_label(26, Control.PRESET_TOP_WIDE, 92, 150, 380)
+	sub_label = make_label(28, Control.PRESET_BOTTOM_WIDE, -128, -20, 300)
+	sub_label.offset_right = -620
+	sub_label.add_theme_stylebox_override("normal", flat(Color(0, 0, 0, 0.62), Color(0.95, 0.68, 0.25, 0.35)))
+	sub_label.visible = false
+	card_box = make_label(58, Control.PRESET_TOP_WIDE, 190, 290, 100)
+	card_box.add_theme_color_override("font_color", AMBER)
+	card_box.modulate.a = 0.0
 
-func make_label(font_size, preset, y):
+func make_label(font_size, preset, top, bottom, side):
 	var l = Label.new()
 	l.set_anchors_preset(preset)
-	l.offset_top = y
-	l.offset_bottom = y + 80
-	l.offset_left = 260
-	l.offset_right = -260
+	l.offset_top = top
+	l.offset_bottom = bottom
+	l.offset_left = side
+	l.offset_right = -side
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.add_theme_font_size_override("font_size", font_size)
 	l.add_theme_color_override("font_outline_color", Color.BLACK)
 	l.add_theme_constant_override("outline_size", 8)
 	add_child(l)
 	return l
+
+func card(text):
+	card_box.text = text
+	card_box.modulate.a = 0.0
+	var tw = create_tween()
+	tw.tween_property(card_box, "modulate:a", 1.0, 0.6)
+	tw.tween_interval(2.0)
+	tw.tween_property(card_box, "modulate:a", 0.0, 1.0)
 
 func message(text):
 	msg_label.text = text
@@ -62,15 +102,15 @@ func hit_marker():
 func buttons():
 	var s = pad.size
 	return {
-		"fire": [Vector2(s.x - 190, s.y - 210), 85.0, "ОГОНЬ"],
-		"aim": [Vector2(s.x - 90, s.y - 390), 55.0, "ПРИЦ"],
-		"reload": [Vector2(s.x - 370, s.y - 120), 55.0, "ПЕРЕЗ"],
-		"crouch": [Vector2(s.x - 500, s.y - 80), 50.0, "ПРИСЕД"],
-		"run": [Vector2(330, s.y - 330), 50.0, "БЕГ"],
-		"use": [Vector2(s.x - 390, s.y - 280), 60.0, "ВЗЯТЬ"],
-		"swap": [Vector2(s.x - 90, s.y - 510), 50.0, "ОРУЖ"],
-		"heal": [Vector2(s.x - 210, s.y - 510), 50.0, "АПТ"],
-		"menu": [Vector2(s.x - 70, 60), 40.0, "II"],
+		"fire": [Vector2(s.x - 190, s.y - 200), 88.0],
+		"aim": [Vector2(s.x - 85, s.y - 370), 55.0],
+		"reload": [Vector2(s.x - 370, s.y - 105), 55.0],
+		"crouch": [Vector2(s.x - 505, s.y - 75), 50.0],
+		"run": [Vector2(345, s.y - 300), 52.0],
+		"use": [Vector2(s.x - 380, s.y - 265), 62.0],
+		"swap": [Vector2(s.x - 85, s.y - 500), 50.0],
+		"heal": [Vector2(s.x - 210, s.y - 480), 50.0],
+		"menu": [Vector2(s.x - 62, 58), 38.0],
 	}
 
 func playing():
@@ -102,7 +142,7 @@ func _input(event):
 			move_now = event.position
 			game.player.move_input = ((move_now - move_origin) / 110.0).limit_length(1.0)
 		elif event.index == look_id or event.index == fire_id:
-			game.player.look(event.relative)
+			game.player.look(event.relative * game.sensitivity)
 
 func press(event):
 	var p = event.position
@@ -152,24 +192,99 @@ func release(index):
 		if game.player:
 			game.player.firing = false
 
+func text_at(pos, text, size, color, width = -1.0, align = HORIZONTAL_ALIGNMENT_LEFT):
+	var font = ThemeDB.fallback_font
+	pad.draw_string_outline(font, pos, text, align, width, size, 6, Color(0, 0, 0, 0.8))
+	pad.draw_string(font, pos, text, align, width, size, color)
+
+# Значки кнопок рисуются линиями.
+func icon(key, c, r, col):
+	var u = r * 0.45
+	match key:
+		"fire":
+			pad.draw_arc(c, u, 0, TAU, 32, col, 4.0)
+			pad.draw_circle(c, u * 0.3, col)
+			for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
+				pad.draw_line(c + d * u * 0.7, c + d * u * 1.35, col, 4.0)
+		"aim":
+			pad.draw_arc(c, u, 0, TAU, 32, col, 3.0)
+			pad.draw_line(c - Vector2(u * 1.3, 0), c + Vector2(u * 1.3, 0), col, 2.0)
+			pad.draw_line(c - Vector2(0, u * 1.3), c + Vector2(0, u * 1.3), col, 2.0)
+		"reload":
+			pad.draw_arc(c, u, 0.4, TAU - 0.6, 28, col, 4.0)
+			var tip = c + Vector2.from_angle(TAU - 0.6) * u
+			pad.draw_colored_polygon([tip + Vector2(10, -2), tip + Vector2(-4, -10), tip + Vector2(-2, 10)], col)
+		"crouch":
+			pad.draw_polyline([c + Vector2(-u, -u * 0.4), c + Vector2(0, u * 0.5), c + Vector2(u, -u * 0.4)], col, 5.0)
+		"run":
+			for x in [-u * 0.5, u * 0.3]:
+				pad.draw_polyline([c + Vector2(x - u * 0.3, -u * 0.7), c + Vector2(x + u * 0.3, 0), c + Vector2(x - u * 0.3, u * 0.7)], col, 5.0)
+		"use":
+			pad.draw_circle(c + Vector2(0, u * 0.25), u * 0.55, col)
+			for i in 4:
+				var x = -u * 0.45 + i * u * 0.3
+				pad.draw_line(c + Vector2(x, u * 0.1), c + Vector2(x, -u * 0.8), col, 6.0)
+		"swap":
+			pad.draw_line(c + Vector2(-u, -u * 0.4), c + Vector2(u, -u * 0.4), col, 4.0)
+			pad.draw_line(c + Vector2(u, -u * 0.4), c + Vector2(u * 0.5, -u * 0.8), col, 4.0)
+			pad.draw_line(c + Vector2(u, u * 0.4), c + Vector2(-u, u * 0.4), col, 4.0)
+			pad.draw_line(c + Vector2(-u, u * 0.4), c + Vector2(-u * 0.5, u * 0.8), col, 4.0)
+		"heal":
+			pad.draw_rect(Rect2(c - Vector2(u * 0.25, u * 0.8), Vector2(u * 0.5, u * 1.6)), col)
+			pad.draw_rect(Rect2(c - Vector2(u * 0.8, u * 0.25), Vector2(u * 1.6, u * 0.5)), col)
+		"menu":
+			for x in [-u * 0.45, u * 0.45]:
+				pad.draw_line(c + Vector2(x, -u * 0.7), c + Vector2(x, u * 0.7), col, 6.0)
+
 func draw_pad():
 	if not playing():
 		return
-	var font = ThemeDB.fallback_font
-	var all = buttons()
+	var s = game.state
 	var pl = game.player
+	var near = game.nearest()
+	var all = buttons()
 	for key in all:
 		var b = all[key]
-		var on = (key == "aim" and pl.aiming) or (key == "run" and pl.running) or (key == "crouch" and pl.crouching)
-		pad.draw_circle(b[0], b[1], Color(0.9, 0.6, 0.2, 0.45) if on else Color(1, 1, 1, 0.13))
-		pad.draw_string(font, b[0] + Vector2(-b[1], 7), b[2], HORIZONTAL_ALIGNMENT_CENTER, b[1] * 2, 20, Color(1, 1, 1, 0.85))
+		var on = (key == "aim" and pl.aiming) or (key == "run" and pl.running) or (key == "crouch" and pl.crouching) or (key == "use" and near != null)
+		var col = AMBER if on else Color(1, 1, 1, 0.82)
+		if key == "heal" and s.medkits == 0:
+			col.a = 0.3
+		pad.draw_circle(b[0], b[1], Color(0.02, 0.03, 0.05, 0.42))
+		pad.draw_arc(b[0], b[1], 0, TAU, 48, Color(col.r, col.g, col.b, 0.55), 2.5)
+		icon(key, b[0], b[1], col)
+	text_at(all.heal[0] + Vector2(24, 44), str(s.medkits), 24, AMBER)
 	if move_id >= 0:
-		pad.draw_circle(move_origin, 110, Color(1, 1, 1, 0.08))
-		pad.draw_circle(move_origin + (move_now - move_origin).limit_length(110), 45, Color(1, 1, 1, 0.3))
+		pad.draw_circle(move_origin, 110, Color(0, 0, 0, 0.25))
+		pad.draw_arc(move_origin, 110, 0, TAU, 48, Color(1, 1, 1, 0.3), 2.0)
+		pad.draw_circle(move_origin + (move_now - move_origin).limit_length(110), 44, Color(1, 1, 1, 0.35))
+	else:
+		pad.draw_arc(Vector2(200, pad.size.y - 160), 90, 0, TAU, 48, Color(1, 1, 1, 0.14), 2.0)
+	# здоровье
+	var ratio = clamp(s.hp / 100.0, 0.0, 1.0)
+	text_at(Vector2(34, 40), "ЗДОРОВЬЕ  %d" % s.hp, 20, Color.WHITE)
+	pad.draw_rect(Rect2(32, 50, 304, 18), Color(0, 0, 0, 0.6))
+	pad.draw_rect(Rect2(34, 52, 300 * ratio, 14), Color(0.8, 0.14, 0.1).lerp(Color(0.35, 0.75, 0.35), ratio))
+	text_at(Vector2(34, 96), "Кассеты %d/5" % s.tapes, 20, Color(0.4, 0.9, 0.85))
+	text_at(Vector2(0, 36), game.objective(), 22, Color(0.95, 0.9, 0.8), pad.size.x, HORIZONTAL_ALIGNMENT_CENTER)
+	if game.show_fps:
+		text_at(Vector2(34, 130), "FPS %d" % Engine.get_frames_per_second(), 20, Color.GREEN)
+	# оружие и патроны
+	if s.weapon != "":
+		var x = pad.size.x - 440
+		pad.draw_style_box(flat(Color(0, 0, 0, 0.5), Color(1, 1, 1, 0.15)), Rect2(x, 20, 300, 78))
+		text_at(Vector2(x + 18, 50), pl.WEAPONS[s.weapon].title.to_upper(), 19, AMBER)
+		var reserve = "∞" if game.cheat_ammo else str(s.ammo[s.weapon])
+		text_at(Vector2(x + 18, 86), "%d / %s" % [s.mags[s.weapon], reserve], 32, Color.WHITE)
+		if pl.reloading > 0.0:
+			text_at(Vector2(x + 160, 84), "заряжаю", 18, AMBER)
 	var c = pad.size / 2
-	var col = Color.RED if marker > 0.0 else Color(1, 1, 1, 0.8)
+	var cross = Color.RED if marker > 0.0 else Color(1, 1, 1, 0.8)
 	for d in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]:
-		pad.draw_line(c + d * 6, c + d * 15, col, 2.0)
+		pad.draw_line(c + d * 6, c + d * 15, cross, 2.0)
+	if near:
+		var w = 320.0
+		pad.draw_style_box(flat(Color(0, 0, 0, 0.6), AMBER), Rect2(c.x - w / 2, c.y + 70, w, 46))
+		text_at(Vector2(c.x - w / 2, c.y + 101), near.prompt, 24, Color.WHITE, w, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _process(delta):
 	pad.queue_redraw()
@@ -178,52 +293,82 @@ func _process(delta):
 	if msg_time <= 0.0:
 		msg_label.text = ""
 	hurt_rect.color.a = move_toward(hurt_rect.color.a, 0.0, delta)
-	info_label.text = ""
-	if playing():
-		var s = game.state
-		var text = "HP %d   Аптечки %d   Кассеты %d/5" % [s.hp, s.medkits, s.tapes]
-		if s.weapon != "":
-			text += "   %s %d/%d" % [game.player.WEAPONS[s.weapon].title, s.mags[s.weapon], s.ammo[s.weapon]]
-		if game.show_fps:
-			text += "   FPS %d" % Engine.get_frames_per_second()
-		var near = game.nearest()
-		if near:
-			text += "\n[ %s ]" % near.prompt
-		info_label.text = text
+	sub_label.visible = sub_label.text != ""
+
+func text_line(box, text, size, color, align):
+	var l = Label.new()
+	l.text = text
+	l.horizontal_alignment = align
+	l.add_theme_font_size_override("font_size", size)
+	l.add_theme_color_override("font_color", color)
+	l.add_theme_color_override("font_outline_color", Color.BLACK)
+	l.add_theme_constant_override("outline_size", 8)
+	box.add_child(l)
+	return l
+
+func new_panel(dim):
+	close_menu()
+	release_all()
+	card_box.text = ""
+	msg_label.text = ""
+	panel = Control.new()
+	panel.theme = make_theme()
+	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var back = ColorRect.new()
+	back.color = Color(0.01, 0.01, 0.02, dim)
+	back.set_anchors_preset(Control.PRESET_FULL_RECT)
+	panel.add_child(back)
+	add_child(panel)
+
+func button(parent, item, size):
+	var b = Button.new()
+	b.text = item[0]
+	b.custom_minimum_size = size
+	b.pressed.connect(item[1])
+	parent.add_child(b)
+	return b
 
 # items: массив пар [название, Callable]
 func menu(title, items, columns = 1):
-	close_menu()
-	release_all()
-	panel = PanelContainer.new()
-	panel.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var style = StyleBoxFlat.new()
-	style.bg_color = Color(0.02, 0.02, 0.03, 0.93)
-	panel.add_theme_stylebox_override("panel", style)
+	new_panel(0.82)
 	var center = CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	panel.add_child(center)
 	var box = VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)
 	center.add_child(box)
-	var head = Label.new()
-	head.text = title
-	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	head.add_theme_font_size_override("font_size", 36)
-	box.add_child(head)
+	var head = text_line(box, title, 38, AMBER, HORIZONTAL_ALIGNMENT_CENTER)
 	var grid = GridContainer.new()
 	grid.columns = columns
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 10)
 	box.add_child(grid)
 	for item in items:
-		var b = Button.new()
-		b.text = item[0]
-		b.custom_minimum_size = Vector2(320 if columns < 3 else 200, 68)
-		b.add_theme_font_size_override("font_size", 26)
-		b.pressed.connect(item[1])
-		grid.add_child(b)
-	add_child(panel)
+		button(grid, item, Vector2(360 if columns < 3 else 220, 62))
 	return head
+
+# Главное меню: колонка слева поверх живой сцены города.
+func title_screen(items):
+	new_panel(0.25)
+	var side = ColorRect.new()
+	side.color = Color(0.01, 0.01, 0.02, 0.72)
+	side.anchor_bottom = 1.0
+	side.offset_right = 620
+	panel.add_child(side)
+	var box = VBoxContainer.new()
+	box.position = Vector2(80, 60)
+	box.add_theme_constant_override("separation", 12)
+	panel.add_child(box)
+	text_line(box, "ЭХО", 104, AMBER, HORIZONTAL_ALIGNMENT_LEFT)
+	text_line(box, "ВЕРХНЕГО ЯРА", 46, Color(0.93, 0.9, 0.84), HORIZONTAL_ALIGNMENT_LEFT)
+	text_line(box, "город, который отвечает голосами мёртвых", 20, Color(0.6, 0.62, 0.68), HORIZONTAL_ALIGNMENT_LEFT)
+	for item in items:
+		button(box, item, Vector2(440, 64))
+	var author = text_line(panel, AUTHOR, 24, AMBER, HORIZONTAL_ALIGNMENT_RIGHT)
+	author.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	author.offset_top = -60
+	author.offset_bottom = -20
+	author.offset_right = -40
 
 func close_menu():
 	if panel:

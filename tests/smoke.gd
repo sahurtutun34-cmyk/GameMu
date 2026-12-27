@@ -16,6 +16,12 @@ func run():
 	game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	await frames(5)
+	game.settings_menu(game.main_menu)
+	game.change_setting("sens", game.main_menu)
+	game.main_menu()
+	await frames(10)
+	game.new_game()
+	await frames(10)
 	game.cheat_god = true
 	game.cheat_ammo = true
 	for chapter in 4:

@@ -51,6 +51,12 @@ jobs:
           /tmp/godot/godot --headless --quit-after 120 2>&1 | tee run.log
           if grep -E "SCRIPT ERROR|Parse Error" run.log; then exit 1; fi
 
+      - name: Smoke test
+        run: |
+          timeout 600 /tmp/godot/godot --headless --script res://tests/smoke.gd 2>&1 | tee smoke.log || true
+          if grep -E -A4 "SCRIPT ERROR|Parse Error" smoke.log; then exit 1; fi
+          grep "SMOKE OK" smoke.log
+
       - name: Export APK
         env:
           GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /tmp/debug.keystore
